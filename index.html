@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clawd's Bedroom 199X</title>
+<meta name="claude:search" content="A playable 3D 1990s kid's bedroom with a CRT television and a pretend 16-bit console. Pick one of 15 cartridges off the wall, blow on it, push it in and play: Clawd-themed parody versions of famous 90s games, from a platformer, a fighter and a kart racer to a raycast shooter, a monster catcher and a pirate adventure. The room is full of clickable easter eggs. Retro arcade, game collection, console simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A playable 3D kid's bedroom from 199X. Pick one of 15 cartridges off the wall, blow on it, push it in and play. An unofficial fan-made parody.">
+<meta name="theme-color" content="#1d2350">
+<meta property="og:url" content="https://paulhenricksen.github.io/clawds-bedroom/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clawd's Bedroom 199X">
+<meta property="og:description" content="Fifteen cartridges, one tube TV, a lot of secrets. Blow on it first.">
+<meta property="og:image" content="https://paulhenricksen.github.io/clawds-bedroom/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Patrick+Hand&family=Rubik:wght@400;500;700&family=VT323&display=block">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+<div id="stage" tabindex="0" role="application" aria-label="A 1990s bedroom. Drag or use the arrow keys to look around. Click things to use them, or press Enter to use whatever is in the middle."></div>
+
+<header id="intro">
+  <h1>Clawd's Bedroom</h1>
+  <p id="lede">It's Friday night in 199X. Homework's done, there's pizza, and nobody needs the TV until morning.</p>
+  <div class="row"><button id="grab" class="go">Pick a game</button><button id="peek" class="soft">Look around</button></div>
+  <p id="load" role="status">Rewinding the tapes...</p>
+  <p id="legal">Unofficial fan-made parody. Not affiliated with or endorsed by Anthropic, or by any company, game or person teased in here.</p>
+</header>
+
+<nav id="tools" aria-label="Room">
+  <button id="bBack" hidden>Step back</button>
+  <button id="bGames">Games</button>
+  <button id="bFound">Found <b id="nFound">0</b></button>
+  <button id="bMute" aria-pressed="false">Sound on</button>
+</nav>
+
+<div id="tip" aria-hidden="true"></div>
+<div id="bubble" aria-live="polite"></div>
+<div id="cap" role="status"></div>
+
+<section id="hold" hidden aria-label="Cartridge in your hand">
+  <h2 id="hTitle"></h2>
+  <p id="hHom"></p>
+  <p id="hBlurb"></p>
+  <p id="hBest"></p>
+  <div class="row"><button id="hPlay" class="go">Put it in</button><button id="hBlow" class="soft">Blow on it</button><button id="hBack" class="soft">Put it back</button></div>
+</section>
+
+<section id="seat" hidden aria-label="Console">
+  <button id="sEject">Eject</button><button id="sReset">Reset</button><button id="sBook">Booklet</button><button id="sChan" hidden>Channel</button><button id="sMute">Sound on</button><button id="sUp">Stand up</button>
+</section>
+<p id="keys" hidden></p>
+
+<section id="pad" hidden aria-label="Controller">
+  <button class="sh" data-b="l" aria-label="Left shoulder">L</button><button class="sh" data-b="r" aria-label="Right shoulder">R</button>
+  <div id="dpad" role="group" aria-label="Direction pad"><i></i><i></i></div>
+  <div id="mid"><button data-b="select">Select</button><button data-b="start">Start</button></div>
+  <div id="face"><button data-b="x">X</button><button data-b="y">Y</button><button data-b="a">A</button><button data-b="b">B</button></div>
+</section>
+
+<div id="over" hidden><div id="card" role="dialog" aria-modal="true" tabindex="-1"><button id="close" aria-label="Put it down">Put it down</button><div id="body"></div></div></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/games/mario.js"></script>
+<script src="js/games/sonic.js"></script>
+<script src="js/games/zelda.js"></script>
+<script src="js/games/fighter.js"></script>
+<script src="js/games/kart.js"></script>
+<script src="js/games/doom.js"></script>
+<script src="js/games/starfox.js"></script>
+<script src="js/games/jam.js"></script>
+<script src="js/games/tokemon.js"></script>
+<script src="js/games/bomber.js"></script>
+<script src="js/games/lemmings.js"></script>
+<script src="js/games/bobble.js"></script>
+<script src="js/games/monkey.js"></script>
+<script src="js/games/trail.js"></script>
+<script src="js/games/skate.js"></script>
+<script src="js/games/contextris.js"></script>
+<script src="js/games/snake.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/paint.js"></script>
+<script src="js/room.js"></script>
+<script src="js/things.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

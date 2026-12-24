@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>cart tester</title>
+<style>body{margin:0;background:#222}canvas{image-rendering:pixelated;display:block}</style>
+<script src="../js/engine.js"></script>
+<script>
+const q=new URLSearchParams(location.search),id=q.get('game');
+const s=document.createElement('script');s.src='../js/games/'+id+'.js';
+s.onload=()=>{const def=SS.games[id];if(!def)throw Error('no cart registered as '+id);
+ const scr=def.screen||{w:256,h:224};
+ const m=window.M=new SS.Machine({w:scr.w,h:scr.h,boot:false,onComplete:i=>{T.done=true},onToast:t=>T.toasts.push(t)});
+ m.canvas.style.width=scr.w*3+'px';document.body.append(m.canvas);
+ m.canvas.onpointermove=e=>{const r=m.canvas.getBoundingClientRect(),o=SS.input.mouse;o.x=(e.clientX-r.left)/r.width*m.w;o.y=(e.clientY-r.top)/r.height*m.h;o.over=true;o.moved=true};
+ m.canvas.onpointerdown=e=>{m.canvas.onpointermove(e);SS.input.mouse.down=true;SS.input.mouse._latch=true;SS.snd.init()};
+ onpointerup=()=>SS.input.mouse.down=false;
+ SS.input.enabled=true;m.insert(def);m.power(true);
+ window.T={done:false,toasts:[],step(n){for(let i=0;i<n;i++)m.tick();m.draw();return m.state},
+  hold(b,v){SS.input.set('test',b,v)},get inst(){return m.inst},get state(){return m.state},err:()=>m.err,
+  mouse(x,y,click){const o=SS.input.mouse;o.x=x;o.y=y;o.over=true;o.moved=true;if(click){o._latch=true;o.down=true}else o.down=false}};
+ if(q.get('live')){let f=t=>{m.frame(t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+ window.READY=true};
+document.head.append(s);
+</script>

@@ -1,0 +1,10 @@
+// Headless look at the bedroom. import {room} from './room.mjs'
+import { createRequire } from 'module'; import path from 'path'; import fs from 'fs'; import http from 'http'; import { fileURLToPath } from 'url'; import { execSync } from 'child_process';
+const require = createRequire(import.meta.url); let pw; try { pw = require('playwright'); } catch { pw = require(execSync('npm root -g').toString().trim() + '/playwright'); }
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+export async function room({ w = 1280, h = 720, touch = false, args = [], shots = '/tmp/shots/room' } = {}) {
+  fs.mkdirSync(shots, { recursive: true }); const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0]) === '/' ? 'index.html' : q.url.split('?')[0]); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); } }); }); await new Promise(r => srv.listen(0, r));
+  const br = await pw.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', ...args] }); const cx = await br.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch, ignoreHTTPSErrors: true }), p = await cx.newPage(), errors = []; p.on('pageerror', e => errors.push('PAGE ' + e.message + ' ' + (e.stack || '').split('\n')[1])); p.on('console', m => { if (['error', 'warning'].includes(m.type())) errors.push(m.type() + ' ' + m.text().slice(0, 200)); });
+  await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForFunction(() => window.SS && document.body && !document.body.classList.contains('loading'), null, { timeout: 60000 });
+  return { p, errors, url: `http://localhost:${srv.address().port}/`, shot: async n => { const f = `${shots}/${n}.png`; await p.screenshot({ path: f }); return f; }, close: async () => { await br.close(); srv.close(); } };
+}
